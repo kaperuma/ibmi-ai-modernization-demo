@@ -1,4 +1,5 @@
 # IBM i Modernization with AI: Understand → Decide → Verify
+[![tests](https://github.com/kaperuma/ibmi-ai-modernization-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/kaperuma/ibmi-ai-modernization-demo/actions/workflows/tests.yml)
 
 A small, end-to-end example of AI-assisted IBM i (AS/400) modernization:
 
