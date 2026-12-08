@@ -1,0 +1,7 @@
+[
+  {"CMCUST": "C1001", "CMNAME": "Acme Pumps (synthetic)",   "CMCRLM": "50000.00", "CMBAL": "12000.00", "CMHOLD": " ", "CMWHSE": "P1"},
+  {"CMCUST": "C1002", "CMNAME": "Delta Tools (synthetic)",  "CMCRLM": "10000.00", "CMBAL": "9500.00",  "CMHOLD": " ", "CMWHSE": "P1"},
+  {"CMCUST": "C1003", "CMNAME": "Orion Mfg (synthetic)",    "CMCRLM": "75000.00", "CMBAL": "0.00",     "CMHOLD": "H", "CMWHSE": "P3"},
+  {"CMCUST": "C1004", "CMNAME": "Summit Parts (synthetic)", "CMCRLM": "20000.00", "CMBAL": "5000.00",  "CMHOLD": " ", "CMWHSE": "P3"},
+  {"CMCUST": "C1005", "CMNAME": "Keystone Supply (synthetic)", "CMCRLM": "10000.00", "CMBAL": "9525.00", "CMHOLD": " ", "CMWHSE": "P1"}
+]

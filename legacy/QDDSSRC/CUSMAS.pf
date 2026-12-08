@@ -1,0 +1,11 @@
+     A* CUSMAS - Customer master (SYNTHETIC DEMO FILE)
+     A* CMHOLD: 'H' = customer on credit hold, blank = active
+     A                                      UNIQUE
+     A          R CUSMASR                   TEXT('Customer master')
+     A            CMCUST         5A         COLHDG('Customer' 'Number')
+     A            CMNAME        30A         COLHDG('Customer' 'Name')
+     A            CMCRLM        11P 2       COLHDG('Credit' 'Limit')
+     A            CMBAL         11P 2       COLHDG('Balance' 'Due')
+     A            CMHOLD         1A         COLHDG('Hold' 'Flag')
+     A            CMWHSE         2A         COLHDG('Default' 'Whse')
+     A          K CMCUST

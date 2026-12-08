@@ -1,0 +1,68 @@
+# Approved business rules for ORDPRCR.
+# Drafted by AI (extraction/extract_rules.py), then reviewed and approved
+# by a domain expert. Every rule must be covered by at least one golden
+# case in tests/golden_cases.json (enforced by tests/test_rule_coverage.py).
+rules:
+  - id: R1
+    name: Unknown customer is rejected
+    statement: When the customer number is not in the customer master, then reject the order and return no pricing, warehouse or ship date.
+    inputs: [pCust, CUSMAS.CMCUST]
+    outputs: [pStatus=R, pReason=CUSTOMER_NOT_FOUND]
+    precedence: Stops processing; no other rule runs.
+    source_lines: [41, 42, 43, 44, 45, 46, 47]
+    edge_cases: [customer number not on file]
+
+  - id: R2
+    name: Tiered volume discount
+    statement: When quantity is 500 or more, discount 8%; when quantity is 100 to 499, discount 5%; otherwise no discount.
+    inputs: [pQty]
+    outputs: [discPct]
+    precedence: Evaluated top-down; the 500+ tier wins over the 100+ tier.
+    source_lines: [50, 51, 52, 53, 54, 55, 56, 57]
+    edge_cases: [qty 99, qty 100, qty 499, qty 500]
+
+  - id: R3
+    name: Net value with half-up rounding
+    statement: Net value = quantity x unit price x (1 - discount), rounded half-up to 2 decimals.
+    inputs: [pQty, pPrice, discPct]
+    outputs: [pNet]
+    precedence: Net value feeds the credit check (R5).
+    source_lines: [59, 60]
+    edge_cases: [result ending in exactly .xx5 - EVAL(H) rounds half up, not to even]
+
+  - id: R4
+    name: Customer on credit hold
+    statement: When the customer's hold flag is H, then hold the order with reason CUST_HOLD.
+    inputs: [CUSMAS.CMHOLD]
+    outputs: [pStatus=H, pReason=CUST_HOLD]
+    precedence: Checked before R5; if both apply, the reason is CUST_HOLD.
+    source_lines: [63, 64, 65]
+    edge_cases: [held customer whose order is also under the credit limit]
+
+  - id: R5
+    name: Credit limit check
+    statement: When balance due plus this order's net value is greater than the credit limit, then hold the order with reason CREDIT_LIMIT.
+    inputs: [CUSMAS.CMBAL, CUSMAS.CMCRLM, pNet]
+    outputs: [pStatus=H, pReason=CREDIT_LIMIT]
+    precedence: Only evaluated when R4 does not apply.
+    source_lines: [66, 67, 68, 69]
+    edge_cases: [balance + net exactly equal to the limit is ACCEPTED (strictly greater than)]
+
+  - id: R6
+    name: Rush orders ship from Plant 2
+    statement: When priority is R, then fulfil from warehouse P2; otherwise use the customer's default warehouse.
+    inputs: [pPrio, CUSMAS.CMWHSE]
+    outputs: [pWhse]
+    precedence: Applies to accepted and held orders alike.
+    source_lines: [72, 73, 74, 75, 76]
+    edge_cases: [rush order for a customer whose default is already P2]
+
+  - id: R7
+    name: Same-day cutoff and weekend roll-forward
+    statement: Ship date is the order date, or the next day if the order time is after 14:00:00; a ship date on Saturday or Sunday moves to Monday.
+    inputs: [pOrdDate, pOrdTime]
+    outputs: [pShipDate]
+    precedence: Applies to accepted and held orders alike.
+    source_lines: [79, 80, 81, 82, 85, 86, 87, 88, 89]
+    edge_cases: [order at exactly 14:00:00 ships same day, Friday after cutoff ships Monday, Saturday order ships Monday]
+    open_questions: [Company holidays are not handled by the legacy program - confirm whether the new service should add a holiday calendar.]

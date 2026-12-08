@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Order pricing service modernized from IBM i program ORDPRCR (demo)
+
+Resources:
+  CustomerTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: CMCUST
+          AttributeType: S
+      KeySchema:
+        - AttributeName: CMCUST
+          KeyType: HASH
+
+  PricingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: service.handler.lambda_handler
+      Runtime: python3.12
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          CUSTOMER_TABLE: !Ref CustomerTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref CustomerTable
+      Events:
+        PriceOrder:
+          Type: HttpApi
+          Properties:
+            Path: /orders/price
+            Method: post
+
+Outputs:
+  PricingApiUrl:
+    Description: POST order lines here
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/orders/price"
+  CustomerTableName:
+    Value: !Ref CustomerTable
