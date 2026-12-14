@@ -79,5 +79,5 @@ python extraction/extract_rules.py --rpg legacy/QRPGLESRC/ORDPRCR.rpgle \
 
 ## What a real engagement adds
 - Golden cases captured from an IBM i parallel run, not hand-traced
-- Change data capture from Db2 for i (for example AWS DMS) instead of a static load
+- Change data capture from Db2 for i (for example AWS Mainframe Modernization data replication with Precisely, or another IBM i CDC tool) instead of a static load. Note: AWS DMS does not support Db2 for i as a source
 - Business-owner sign-off on open questions (here: company holidays in R7)

@@ -14,7 +14,9 @@ IBM i  CUSMAS (system of record) ────┘
 
 - IBM i remains the system of record for customer master data during
   coexistence. Customer data is replicated to DynamoDB (for example with
-  AWS DMS change data capture or a scheduled sync).
+  an IBM i change data capture tool such as AWS Mainframe Modernization
+  data replication with Precisely, or a scheduled sync). AWS DMS does not
+  support Db2 for i as a source.
 - The pricing logic is a pure function with no AWS dependencies, so it is
   unit-tested in isolation and can be validated against legacy outputs.
 - The legacy program keeps running in parallel until the equivalence

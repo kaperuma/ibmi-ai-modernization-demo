@@ -1,5 +1,7 @@
 """Customer lookup. IBM i CUSMAS stays the system of record; during
-coexistence its rows are replicated to DynamoDB (e.g. via AWS DMS CDC)."""
+coexistence its rows are replicated to DynamoDB, e.g. with an IBM i CDC tool
+such as AWS Mainframe Modernization data replication with Precisely (AWS DMS
+does not support Db2 for i as a source)."""
 from __future__ import annotations
 
 import json
